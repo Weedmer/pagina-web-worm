@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Base de datos táctica del PRT - Portal fan no oficial de Worm, la serie web de Wildbow">
+    <meta name="keywords" content="Worm, Wildbow, parahumanos, PRT, Undersiders, Skitter, web serial">
+    <meta property="og:title" content="Archivo PRT — Base de Datos Táctica | Worm">
+    <meta property="og:description" content="Sistema de clasificación y registro de parahumanos del PRT">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/jpeg" href="img/favicon.jpeg">
+    <title>Archivo PRT — Base de Datos Táctica | Worm</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Roboto:wght@300;400;500&family=Montserrat:wght@400;600;700&family=Exo:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader" class="loader">
+    <div class="loader-inner">
+        <div class="loader-hex"></div>
+        <div class="loader-spinner"></div>
+        <p class="loader-text">Revisando base de datos del PRT...</p>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+    <img src="img/logo.jpeg" alt="Logo Worm" style="width:28px;height:28px;object-fit:contain;">
+    <div class="nav-logo-text">
+        <span class="logo-text">WORM</span>
+        <span class="logo-sub">BASE DE DATOS TÁCTICA DEL PRT</span>
+    </div>
+</a>
+        <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-menu" id="nav-menu">
+            <li><a href="index.html" class="nav-link active">Inicio</a></li>
+            <li class="nav-dropdown">
+                <a href="pages/equipos.html" class="nav-link">Equipos <span class="dropdown-arrow">▾</span></a>
+                <ul class="dropdown-menu" id="teams-dropdown">
+                    <li><a href="pages/equipo.html?team=undersiders">Undersiders</a></li>
+                    <li><a href="pages/equipo.html?team=protectorate">Protectorado</a></li>
+                    <li><a href="pages/equipo.html?team=wards">Wards</a></li>
+                    <li><a href="pages/equipo.html?team=azn-bad-boys">ABB</a></li>
+                    <li><a href="pages/equipos.html">Ver todos →</a></li>
+                </ul>
+            </li>
+            <li><a href="pages/clasificaciones.html" class="nav-link">Clasificaciones PRT</a></li>
+            <li><a href="pages/busqueda.html" class="nav-link">Búsqueda</a></li>
+            <li><a href="pages/galeria.html" class="nav-link">Galería</a></li>
+            <li><a href="pages/contacto.html" class="nav-link">Contacto</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <div class="hero-bg">
+        <div class="hex-grid"></div>
+        <div class="scanlines"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-badge">ARCHIVO CLASIFICADO — NIVEL 5</div>
+        <p class="hero-synopsis">
+            Una adolescente introvertida con un superpoder poco convencional, Taylor sale disfrazado para escapar de una vida civil profundamente infeliz y frustrada. 
+            Su primer intento de derribar un supervillano La ve confundida con una, empujándola hacia el medio del localcabo' la política de la escena, las reglas no escritas y la moral ambigua. 
+            Mientras arriesga su vida y su integridad física, Taylor se enfrenta al dilema de tener que hacer las cosas equivocadas por las razones correctas.
+
+
+        </p>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <span class="stat-num" data-target="26">0</span>
+                <span class="stat-label">Parahumanos</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num" data-target="12">0</span>
+                <span class="stat-label">Clasificaciones</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num" data-target="9">0</span>
+                <span class="stat-label">Equipos</span>
+            </div>
+        </div>
+        <div class="hero-ctas">
+            <a href="pages/busqueda.html" class="btn btn-primary">Explorar Base de Datos</a>
+            <a href="pages/clasificaciones.html" class="btn btn-ghost">Sistema PRT</a>
+        </div>
+    </div>
+    <div class="hero-scroll-indicator">
+        <span>DESPLAZAR</span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+<!-- EQUIPOS DESTACADOS -->
+<section class="section" id="equipos-home">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag">// FACCIONES ACTIVAS</div>
+            <h2 class="section-title">Equipos Registrados</h2>
+            <p class="section-desc">Facciones operativas bajo vigilancia del PRT en Brockton Bay</p>
+        </div>
+        <div class="teams-grid" id="teams-grid-home">
+            <!-- Cargado dinámicamente -->
+        </div>
+        <div class="section-cta">
+            <a href="pages/equipos.html" class="btn btn-outline">Ver todos los equipos →</a>
+        </div>
+    </div>
+</section>
+
+<!-- CLASIFICACIONES PREVIEW -->
+<section class="section section-dark" id="clasificaciones-home">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag">// SISTEMA DE CLASIFICACIÓN</div>
+            <h2 class="section-title">Protocolo de Amenaza</h2>
+            <p class="section-desc">El PRT utiliza 12 clasificaciones para catalogar poderes parahumanos</p>
+        </div>
+        <div class="classifications-grid" id="classifications-preview">
+            <!-- Cargado dinámicamente -->
+        </div>
+        <div class="section-cta">
+            <a href="pages/clasificaciones.html" class="btn btn-outline">Consultar sistema completo →</a>
+        </div>
+    </div>
+</section>
+
+<!-- GALERÍA PREVIEW -->
+<section class="section" id="galeria-home">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag">// ARCHIVO VISUAL</div>
+            <h2 class="section-title">Registros Visuales</h2>
+        </div>
+        <div class="gallery-preview" id="gallery-preview" style="grid-template-columns: repeat(3, 1fr);"></div>
+        <div class="gallery-preview" id="gallery-preview">
+            <!-- Cargado dinámicamente -->
+        </div>
+        <div class="section-cta">
+            <a href="pages/galeria.html" class="btn btn-outline">Ver galería completa →</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-logo">[PRT ARCHIVO]</div>
+                <p>Portal fan no oficial basado en el universo de <strong>Worm</strong>, la serie web de Wildbow.</p>
+                <div class="footer-disclaimer">⚠ SITIO FANMADE — Sin fines comerciales</div>
+            </div>
+            <div class="footer-nav">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="pages/equipos.html">Equipos</a></li>
+                    <li><a href="pages/clasificaciones.html">Clasificaciones</a></li>
+                    <li><a href="pages/busqueda.html">Búsqueda</a></li>
+                    <li><a href="pages/galeria.html">Galería</a></li>
+                    <li><a href="pages/contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-credits">
+                <h4>Créditos</h4>
+                <p>Historia original escrita por <strong>Wildbow</strong> (J.C. McCrae).</p>
+                <a href="https://parahumans.wordpress.com" target="_blank" rel="noopener" class="footer-link">
+                    ↗ Leer Worm original
+                </a>
+                <p class="mt-sm">Todos los personajes, clasificaciones y conceptos pertenecen a sus respectivos creadores.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2024 Archivo PRT — Sitio fan no oficial</span>
+            <span>Worm es propiedad de Wildbow</span>
+        </div>
+    </div>
+</footer>
+
+<!-- BOTÓN VOLVER ARRIBA -->
+<button class="back-to-top" id="back-to-top" aria-label="Volver al inicio">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="18,15 12,9 6,15"></polyline>
+    </svg>
+</button>
+
+<script src="js/app.js"></script>
+<script src="js/equipos.js"></script>
+<script src="js/clasificaciones.js"></script>
+<script src="js/galeria.js"></script>
+</body>
+</html>

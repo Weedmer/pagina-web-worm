@@ -1,0 +1,148 @@
+/* ============================================================
+   ARCHIVO PRT — WORM FANSITE
+   responsive.css — Mobile First Responsive Design
+   ============================================================ */
+
+/* ─── MOBILE FIRST BASE (< 480px) ───────────────────────── */
+@media (max-width: 479px) {
+    :root { --nav-height: 64px; }
+
+    .nav-logo .logo-sub { display: none; }
+    .hero-stats { gap: 24px; }
+    .stat-num { font-size: 1.5rem; }
+    .hero-ctas { flex-direction: column; align-items: center; }
+    .hero-ctas .btn { width: 100%; max-width: 280px; justify-content: center; }
+
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+
+    .teams-grid { grid-template-columns: 1fr; }
+    .classifications-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-preview { grid-template-columns: repeat(2, 1fr); }
+
+    .char-dossier { grid-template-columns: 1fr; }
+    .char-portrait { position: static; }
+
+    .form-row { flex-direction: column; }
+    .contact-form { padding: 24px 16px; }
+
+    .search-controls { flex-direction: column; }
+    .form-group { min-width: unset; }
+}
+
+/* ─── TABLET PEQUEÑO (480px - 767px) ─────────────────────── */
+@media (max-width: 767px) {
+    /* Hamburger visible */
+    .hamburger { display: flex; }
+
+    .nav-menu {
+        position: fixed;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.98);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+        gap: 0;
+        transform: translateX(-100%);
+        transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+        overflow-y: auto;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .nav-menu.open {
+        transform: translateX(0);
+    }
+
+    .nav-menu li { width: 100%; }
+
+    .nav-link {
+        display: block;
+        padding: 16px 0;
+        font-size: 0.9rem;
+        border-bottom: 1px solid var(--color-border);
+        border-radius: 0;
+    }
+
+    .nav-link.active::after { display: none; }
+
+    /* Dropdown en móvil - se muestra siempre */
+    .dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        border: none;
+        background: rgba(255,213,43,0.04);
+        border-radius: 0;
+        padding: 0 0 0 16px;
+        display: none;
+    }
+
+    .nav-dropdown.open .dropdown-menu { display: block; }
+    .nav-dropdown.open .dropdown-arrow { transform: rotate(180deg); }
+
+    .dropdown-menu li a {
+        padding: 12px 8px;
+        font-size: 0.82rem;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    /* Hero */
+    .hero-content { padding: 32px 16px; }
+    .hero-synopsis { font-size: 0.9rem; }
+
+    /* Secciones */
+    .section { padding: 64px 0; }
+    .section-header { margin-bottom: 36px; }
+
+    /* Footer */
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+
+    /* Char dossier */
+    .char-dossier { grid-template-columns: 1fr; }
+    .char-portrait { position: static; }
+}
+
+/* ─── TABLET (768px - 1023px) ────────────────────────────── */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+
+    .teams-grid { grid-template-columns: repeat(2, 1fr); }
+    .classifications-grid { grid-template-columns: repeat(3, 1fr); }
+
+    .char-dossier { grid-template-columns: 280px 1fr; }
+}
+
+/* ─── DESKTOP (1024px+) ──────────────────────────────────── */
+@media (min-width: 1024px) {
+    .teams-grid { grid-template-columns: repeat(3, 1fr); }
+    .classifications-grid { grid-template-columns: repeat(4, 1fr); }
+    .gallery-preview { grid-template-columns: repeat(5, 1fr); }
+}
+
+/* ─── LARGE DESKTOP (1280px+) ────────────────────────────── */
+@media (min-width: 1280px) {
+    .teams-grid { grid-template-columns: repeat(4, 1fr); }
+    .classifications-grid { grid-template-columns: repeat(6, 1fr); }
+}
+
+/* ─── PRINT ──────────────────────────────────────────────── */
+@media print {
+    .navbar, .back-to-top, .loader, .hamburger { display: none !important; }
+    body { background: white; color: black; }
+}
+
+/* ─── PREFERENCIAS REDUCIDAS ─────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
